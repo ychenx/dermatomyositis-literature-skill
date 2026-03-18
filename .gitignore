@@ -1,0 +1,5 @@
+.DS_Store
+.ruff_cache
+output/raw_data
+*.bak.*
+__pycache__
