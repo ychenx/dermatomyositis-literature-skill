@@ -1,6 +1,23 @@
 # 4-Phase Literature Analysis Workflow
 
+> **日志记录**: 每个阶段的执行过程都会自动记录到 `log/[date].log` 文件中。
+
+---
+
 ## Phase 1: Configuration & Initialization
+
+### 1.0 初始化日志
+
+```markdown
+在开始执行前，创建当日日志文件:
+
+log/2026-03-18.log
+
+记录内容:
+- 执行开始时间
+- 配置参数
+- 项目结构
+```
 
 ### 1.1 Parameter Setup
 
@@ -42,12 +59,32 @@
 ```
 project_root/
 ├── config.json                    # Configuration
+├── log/                           # 执行日志目录
+│   └── YYYY-MM-DD.log             # 当日执行日志
 ├── raw_data/
 │   ├── pubmed_results.json        # Raw PubMed results
 │   └── arxiv_results.json         # Raw arXiv results
 ├── papers_database.md             # Extracted paper info
 ├── literature_report_[date].md    # Final analysis report
 └── figures/                       # Charts/visualizations (optional)
+```
+
+### 1.3 初始化执行日志
+
+**日志记录内容:**
+```markdown
+================================================================================
+执行日志: 皮肌炎文献分析
+日期: YYYY-MM-DD HH:MM:SS
+================================================================================
+
+[PHASE 1] 配置与初始化
+----------------------------------------
+## 配置参数
+- 时间范围: [start] 至 [end] (近X个月)
+- 最大文献数: N篇/来源
+- 关注领域: [areas]
+- 输出目录: reports/
 ```
 
 ### 1.3 Confirm with User
@@ -57,6 +94,20 @@ Before proceeding, confirm:
 - Specific focus areas (or all topics)
 - Any specific antibodies of interest
 - Any exclusion criteria
+
+### 1.4 记录配置日志
+
+```markdown
+📝 LOG: Phase 1 配置
+记录到: log/[date].log
+
+内容:
+- 执行开始时间
+- 时间范围: [start] 至 [end]
+- 数据源配置: PubMed (max=N), arXiv (max=N)
+- 关注领域: [areas]
+- 输出目录: reports/
+```
 
 ---
 
@@ -146,6 +197,29 @@ query_ai: >
 └─────────────────────────────────────────────────────────┘
 ```
 
+### 2.4 记录检索日志
+
+**每次搜索后立即记录到日志:**
+
+```markdown
+📝 LOG: Phase 2 检索
+记录到: log/[date].log
+
+#### 搜索 #N: [搜索主题]
+- 数据源: PubMed/arXiv
+- 搜索词: [完整查询语句]
+- 时间过滤: [start] 至 [end]
+- 结果数量: N篇
+- PMID/ID列表: [前10个ID], ...
+- 耗时: X.X秒
+
+#### 检索汇总
+- 总搜索次数: N
+- 总结果数: N篇 (含重复)
+- 去重后: N篇
+- 总耗时: X.X秒
+```
+
 ---
 
 ## Phase 3: Information Extraction
@@ -225,11 +299,48 @@ For each paper in merged list:
 4. Calculate relevance score
 5. Tag with categories
 6. Add to papers_database.md
+7. 📝 LOG: 记录提取结果
 
 Priority order:
 - High: New treatments, biomarkers, clinical trials
 - Medium: Case series, reviews, imaging studies
 - Low: Case reports (unless novel presentation)
+```
+
+### 3.3 记录提取日志
+
+**每批文献提取后记录到日志:**
+
+```markdown
+📝 LOG: Phase 3 提取
+记录到: log/[date].log
+
+#### 批次 #N (X篇)
+- PMID列表: [PMID1, PMID2, ...]
+- 获取成功: X篇
+- 获取失败: X篇
+- 耗时: X.X秒
+
+#### 提取详情 - PMID: [PMID]
+- 标题: [Title]
+- 作者: [First Author] et al.
+- 期刊: [Journal]
+- 研究类型: [Type]
+- 人群: [Population]
+- 自身抗体: [Antibodies]
+- 主要发现:
+  - [Finding 1]
+  - [Finding 2]
+- 临床意义: [Diagnosis/Treatment/Prognosis]
+- 新颖性: High/Medium/Low | 相关性: High/Medium/Low
+- 标签: #[tag1] #[tag2]
+
+#### 提取汇总
+- 总提取: X篇
+- 高相关性: X篇
+- 中相关性: X篇
+- 低相关性: X篇
+- 总耗时: X分钟
 ```
 
 ### 3.3 Output: papers_database.md
@@ -324,7 +435,53 @@ For each category:
 4. Compare with previous period (if data available)
 ```
 
-### 4.3 Output: literature_report_[date].md
+### 4.3 Trend Analysis
+
+```markdown
+For each category:
+
+1. Count papers
+2. Identify common themes
+3. Note new developments:
+   - New treatment approaches
+   - Novel biomarkers
+   - Updated guidelines
+   - Emerging complications
+
+4. Compare with previous period (if data available)
+```
+
+### 4.4 记录分析日志
+
+**每个分类聚合后记录到日志:**
+
+```markdown
+📝 LOG: Phase 4 分析与汇总
+记录到: log/[date].log
+
+#### 分类聚合: [类别名称]
+- 文献数: N篇
+- 高相关文献: N篇
+- 主要发现:
+  1. [Finding 1] (PMID: XXX)
+  2. [Finding 2] (PMID: XXX)
+  ...
+
+#### 趋势分析
+- 热点领域: [List]
+- 新兴方向: [List]
+- 与前期对比: [Comparison]
+
+#### 报告生成
+- 主报告: reports/literature_report_[date].md
+- HTML版本: reports/literature_report_[date].html
+- DOCX版本: reports/literature_report_[date].docx
+- 格式转换状态: [Success/Failed]
+```
+
+---
+
+### 4.5 Output: literature_report_[date].md
 
 ```markdown
 # 皮肌炎文献分析报告
@@ -469,6 +626,64 @@ For each category:
 
 - 时间范围: [建议]
 - 关注重点: [基于本次发现的建议]
+```
+
+### 4.5 记录分析日志
+
+**在完成分析后记录到日志:**
+
+```markdown
+📝 LOG: Phase 4 分析与汇总
+记录到: log/[date].log
+
+#### 分类聚合
+| 类别 | 文献数 | 高相关 | 主要发现 |
+|------|--------|--------|----------|
+| 抗MDA5+ILD | 151 | 8 | Tofacitinib新标准, HRCT风险分层 |
+| JAK抑制剂 | 49 | 6 | Baricitinib治疗JDM长期疗效 |
+| ... | ... | ... | ... |
+
+#### 趋势分析
+- 研究热点: [热点列表]
+- 新兴方向: [方向列表]
+- 与前期对比: [对比内容]
+
+#### 报告生成
+- Markdown: [文件路径] (X KB)
+- HTML: [文件路径] (x kb)
+- DOCX: [文件路径] (x kb)
+- 生成耗时: X秒
+
+================================================================================
+执行完成
+时间: [YYYY-MM-DD HH:MM:SS]
+总耗时: X分钟
+================================================================================
+
+## 执行统计
+- Phase 1 (配置): X分钟
+- Phase 2 (检索). X分钟 (X次搜索)
+- Phase 3 (提取): X分钟 (X篇文献)
+- Phase 4 (分析). X分钟
+
+## 输出文件
+- reports/literature_report_[date].md (X.X KB)
+- reports/literature_report_[date].html (X.X KB)
+- reports/literature_report_[date].docx (X.X KB)
+- log/[date].log (本文件)
+
+## 检索统计
+- PubMed搜索: X次
+- arXiv搜索: X次
+- 总检索文献: X篇 (含重复)
+- 去重后: ~X篇
+- 提取详情: X篇
+- 高相关性: X篇
+
+## 下次执行建议
+- 时间范围: [建议]
+- 关注重点: [基于本次发现的建议]
+- 新增检索: [建议新查询]
 ```
 
 ---

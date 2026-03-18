@@ -160,6 +160,36 @@ See [references/QUERY_STRATEGIES.md](references/QUERY_STRATEGIES.md) for full st
 
 ---
 
+## Execution Logging
+
+所有执行步骤自动记录到 `log/[date].log` 文件中。
+
+### 日志内容
+
+| 阶段 | 记录内容 |
+|------|----------|
+| **Phase 1** | 配置参数、时间范围、数据源设置 |
+| **Phase 2** | 搜索词、结果数量、PMID/arXiv ID列表、耗时 |
+| **Phase 3** | 文献标题、提取内容、关键发现、相关性评分 |
+| **Phase 4** | 分类聚合、趋势分析、报告生成 |
+
+### 日志示例
+
+```
+log/2026-03-18.log
+
+[PHASE 2] 文献检索
+#### 搜索 #1: 广泛皮肌炎
+- 搜索词: "dermatomyositis"[MeSH Terms]
+- 结果数量: 749篇
+- PMID列表: 39884766, 40244108, ...
+- 耗时: 2.3秒
+```
+
+详见 [references/LOGGING.md](references/LOGGING.md)
+
+---
+
 ## Reference Files
 
 | File | Purpose |
@@ -169,3 +199,4 @@ See [references/QUERY_STRATEGIES.md](references/QUERY_STRATEGIES.md) for full st
 | [references/TEMPLATES.md](references/TEMPLATES.md) | Extraction templates |
 | [references/ANALYSIS_FRAMEWORK.md](references/ANALYSIS_FRAMEWORK.md) | Categorization framework |
 | [references/MCP_SETUP.md](references/MCP_SETUP.md) | MCP server configuration |
+| [references/LOGGING.md](references/LOGGING.md) | Execution logging specification |
